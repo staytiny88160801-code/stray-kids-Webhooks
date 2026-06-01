@@ -1,0 +1,12 @@
+name: Instagram Announcement
+on:
+  repository_dispatch:
+    types: [instagram_story_post]
+jobs:
+  log_announcement:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Instagram Data
+        run: |
+          echo "New Post Link: ${{ github.event.client_payload.link }}"
+          echo "Caption: ${{ github.event.client_payload.caption }}"
